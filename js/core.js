@@ -5,7 +5,7 @@ const W = 9.7, D = 8.02, BX = 4.4, BY = 4.72, OH = 0.35, RG = D / 2;
 const MOBILE = matchMedia('(max-width: 760px)').matches || matchMedia('(pointer: coarse)').matches;
 const Q = { pr: Math.min(devicePixelRatio, MOBILE ? 1.5 : 2), shadow: MOBILE ? 1024 : 2048, trees: MOBILE ? 14 : 38, seg: MOBILE ? 10 : 18, lights: MOBILE ? 4 : 10 };
 const SZ = { heavy: { rd: .15, rw: .075, pd: .075, pw: .045, post: .1 }, slim: { rd: .1, rw: .05, pd: .05, pw: .04, post: .075 } };
-const S = { shape: 'gable', lo: 2.2, hi: 2.8, roof: 'pub', interior: 'pub', dusk: false, view: 'over', peek: false };
+const S = { shape: 'gable', lo: 2.2, hi: 2.8, roof: 'pub', interior: 'pub', dusk: false, view: 'bar', peek: false };
 
 const h = y => S.shape === 'gable' ? S.hi - (S.hi - S.lo) * Math.abs(y - RG) / RG : S.hi - (S.hi - S.lo) * (y / D);
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;

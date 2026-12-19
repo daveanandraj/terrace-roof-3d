@@ -65,11 +65,15 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 @media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){
   .top{padding-bottom:12px}.top p{font-size:15px}
-  .stage{height:62svh;min-height:340px;margin:0 12px;border-radius:12px}
-  .bar{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding:10px;gap:6px;scrollbar-width:none}
-  .bar::-webkit-scrollbar{display:none}
-  .views{flex-wrap:nowrap;flex:none}.views:last-child{order:-1}
-  .views button{padding:0 13px;flex:none}
+  .stage{height:auto;min-height:0;margin:0 12px;border-radius:0;overflow:visible;background:none}
+  #view{position:relative;inset:auto;height:58svh;min-height:320px;border-radius:12px;overflow:hidden;background:#cfe3ea}
+  .bar{position:static;pointer-events:auto;flex-direction:column;padding:10px 0 0;gap:8px}
+  .views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .views:first-child{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .views:first-child button{grid-column:span 2}.views:first-child button:nth-child(n+4){grid-column:span 3}
+  .views button{padding:0 6px;font-size:13px;white-space:normal;line-height:1.15;text-align:center}
+  .views button[aria-pressed=false]{background:var(--panel);color:var(--ink);border-color:var(--line)}
+  .views button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
   .combo{font-size:13px;left:10px;top:10px;max-width:calc(100% - 20px)}
   main{padding:18px 12px 0}
   .roofs,.ints{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin:0 -12px;padding-inline:12px;scrollbar-width:thin}

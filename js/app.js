@@ -148,7 +148,7 @@ $('copyLink').addEventListener('click', async () => { try { await navigator.clip
 (function start() {
   try { const d = JSON.parse(localStorage.getItem('terrace-v2') || 'null'); if (d) { if (ROOFS[d.roof]) S.roof = d.roof; if (INTERIORS[d.interior]) S.interior = d.interior; S.lo = +d.lo || S.lo; S.hi = +d.hi || S.hi; S.shape = d.shape === 'lean' ? 'lean' : 'gable'; S.dusk = !!d.dusk; } } catch (e) { }
   const m = location.hash.match(/^#([a-z]+)-([a-z]+)$/); if (m && ROOFS[m[1]] && INTERIORS[m[2]]) { S.roof = m[1]; S.interior = m[2]; }
-  rebuildAll(); setDusk(); syncUI(); size(); goView('over', true);
+  rebuildAll(); setDusk(); syncUI(); size(); goView('bar', true);
   $('loading').remove(); requestAnimationFrame(loop);
   addEventListener('hashchange', () => { const mm = location.hash.match(/^#([a-z]+)-([a-z]+)$/); if (mm && ROOFS[mm[1]] && INTERIORS[mm[2]] && (mm[1] !== S.roof || mm[2] !== S.interior)) { S.roof = mm[1]; S.interior = mm[2]; rebuildAll(); syncUI(); } });
 })();

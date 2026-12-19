@@ -68,7 +68,7 @@ const INTERIORS = {
       place(g, tableRect(2.0, .95, .75, teak, teak, 'trestle'), 6.3, 6.35);
       [[5.7, 5.65, UP], [6.3, 5.65, UP], [6.9, 5.65, UP], [5.7, 7.05, DOWN], [6.3, 7.05, DOWN], [6.9, 7.05, DOWN]].forEach(([x, y, r]) => place(g, chairCross(teak, cream), x, y, r));
       place(g, lantern(metalM('#1d1d1d')), 6.0, 6.35, 0, .75); place(g, lantern(metalM('#1d1d1d')), 6.6, 6.35, 0, .75);
-      place(g, eggChair(cz(6.3), mat('#ffffff', { map: tx('cane'), side: THREE.DoubleSide, roughness: .8 }), cream), 1.3, 6.3, UP + .4);
+      place(g, eggChair(cz(7.5), mat('#ffffff', { map: tx('cane'), side: THREE.DoubleSide, roughness: .8 }), cream), 8.1, 7.5, LEFT - .4);
       place(g, sofa(3.0, .6, { fab: cream, frame: teak, legs: 'plinth', arms: 'none', seatH: .45, pillows: [olive, terra] }), 2.4, D - .4, DOWN);
       [[4.1, 4.35], [9.3, D - .45], [4.45, D - .45]].forEach(([x, y], i) => place(g, plant(i === 1 ? 'monstera' : 'areca', 'terracotta', 1.1), x, y));
       place(g, floorLamp('rattan'), 4.05, .8); place(g, floorLamp('rattan'), .6, 4.45);
@@ -88,8 +88,8 @@ const INTERIORS = {
       place(g, rug(2.6, 2.0, 'kilim', [2, 2]), 6.1, 6.6);
       place(g, tableRound(.4, .32, teak, teak, 'drum'), 6.1, 6.6);
       [[5.3, 6.1, terra], [6.9, 6.1, teal], [5.3, 7.1, mustard], [6.9, 7.1, rose]].forEach(([x, y, m]) => place(g, floorCushion(m), x, y));
-      place(g, beanbag(mustard), 4.8, 7.4, DOWN); place(g, beanbag(terra), 7.6, 7.4, DOWN);
-      place(g, eggChair(cz(5.6), mat('#ffffff', { map: tx('cane'), side: THREE.DoubleSide, roughness: .8 }), cream), 1.0, 5.6, RIGHT + .3);
+      place(g, beanbag(mustard), 4.8, 7.4, DOWN); place(g, beanbag(terra), 7.4, 7.5, DOWN);
+      place(g, eggChair(cz(7.55), mat('#ffffff', { map: tx('cane'), side: THREE.DoubleSide, roughness: .8 }), cream), 8.3, 7.55, LEFT - .4);
       place(g, macrame(.7), 5.2, BY + .03, UP, 2.25);
       [[4.4, 7.7], [5.6, 7.8], [7.0, 7.8], [3.0, 5.0]].forEach(([x, y]) => place(g, lantern(metalM('#a5803e')), x, y));
       [[.5, 4.55, 'areca'], [9.3, D - .45, 'monstera'], [.45, D - .45, 'fern'], [4.05, .45, 'areca']].forEach(([x, y, k]) => place(g, plant(k, 'terracotta', 1.1), x, y));
