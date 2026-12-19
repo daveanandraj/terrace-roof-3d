@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rooftop terrace: 10 roof designs</title>
+<meta name="description" content="Interactive 3D model of an L-shaped rooftop terrace under a steel ridge roof. Compare ten ceiling designs and five furnished interiors, by day or evening, and make high-quality renders.">
+<meta name="claude:search" content="An interactive 3D model of an L-shaped rooftop terrace with a steel ridge roof, 2.8 m in the middle and 2.2 m at the edges. Choose from ten roof and ceiling designs, such as pub trusses, floating fins, suspended boxes and Kerala tiles, and five furnished interiors, then view by day or evening and make a high-quality render. Works like an architectural visualiser or terrace planner.">
+<meta property="og:title" content="Rooftop terrace: 10 roof designs × 5 interiors">
+<meta property="og:description" content="Interactive 3D model. Pick a roof and an interior, switch to evening, and render it.">
+<meta name="theme-color" content="#15171a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header class="top">
+<div>
+<h1>Ten ways to roof the terrace</h1>
+<p>A 3D model of the L-shaped rooftop under its steel ridge roof: 2.8 m in the middle, 2.2 m at the edges. Choose a roof design and an interior, drag to look around, then press <b>Render</b> for a high-quality image.</p>
+</div>
+<button type="button" id="shuffle" class="ghost">Surprise me</button>
+</header>
+
+<div class="stage" id="stage">
+<div id="view"><div class="loading" id="loading">Building the 3D model…</div></div>
+<div class="combo" id="combo" aria-live="polite"></div>
+<div class="bar" role="toolbar" aria-label="View controls">
+<div class="views" role="group" aria-label="Camera">
+<button type="button" data-v="over" aria-pressed="true">Overview</button>
+<button type="button" data-v="eye" aria-pressed="false">Inside</button>
+<button type="button" data-v="bar" aria-pressed="false">From the corner</button>
+<button type="button" data-v="section" aria-pressed="false">Section</button>
+<button type="button" data-v="top" aria-pressed="false">Plan</button>
+</div>
+<div class="views">
+<button type="button" id="dusk" aria-pressed="false">Evening</button>
+<button type="button" id="peek" aria-pressed="false">Hide roof</button>
+<button type="button" id="render" class="primary">Render</button>
+</div>
+</div>
+</div>
+
+<main>
+<section class="pick">
+<h2>Roof and ceiling design</h2>
+<div class="cards roofs" id="roofs"></div>
+</section>
+<section class="pick">
+<h2>Interior</h2>
+<div class="cards ints" id="interiors"></div>
+<div class="stats">
+<div><b id="sLow">–</b><span>clear height at the edges</span></div>
+<div><b id="sHigh">–</b><span>clear height at the ridge</span></div>
+<div><b id="sPitch">–</b><span>roof pitch</span></div>
+</div>
+<details>
+<summary>Adjust the roof</summary>
+<div class="adj">
+<div class="row"><div class="top2"><label for="lo">Edge height</label><span id="loV"></span></div><input type="range" id="lo" min="2.0" max="2.6" step="0.05"></div>
+<div class="row"><div class="top2"><label for="hi">Ridge height</label><span id="hiV"></span></div><input type="range" id="hi" min="2.6" max="3.6" step="0.05"></div>
+<div class="seg" role="radiogroup" aria-label="Roof shape">
+<input type="radio" name="shape" id="shape-gable" value="gable"><label for="shape-gable">Ridge in the middle</label>
+<input type="radio" name="shape" id="shape-lean" value="lean"><label for="shape-lean">Lean-to</label>
+</div>
+</div>
+</details>
+</section>
+</main>
+
+<section class="spec">
+<h2>What to tell your fabricator</h2>
+<div class="two">
+<div><h3 id="rName"></h3><p id="rNote"></p><ul id="rSpec"></ul></div>
+<div><h3 id="iName"></h3><p id="iNote"></p><ul id="iSpec"></ul></div>
+</div>
+<button type="button" id="copyLink" class="ghost">Copy link to this design</button>
+</section>
+
+<section class="spec">
+<h2>Getting a ceiling right under a 2.2 m edge</h2>
+<ol class="rules">
+<li><b>Follow the slope.</b> Fix the ceiling to the underside of the purlins so it rises to the ridge with the roof. A flat ceiling would sit below 2.2 m everywhere and lose all the height in the middle.</li>
+<li><b>Hang features only where there's height.</b> Fins, boxes, clouds and pendants go near the ridge. Keep 2.1 m clear everywhere people walk.</li>
+<li><b>Leave the rafters showing.</b> Boxing them in only lowers the ceiling further, and the steel gives the rhythm every design here uses.</li>
+<li><b>Insulate and vent.</b> Put a foil or foam layer under the sheet and leave the ridge and eaves open, or a ceiling under metal sheet will trap heat. It also cuts rain noise.</li>
+<li><b>Use outdoor materials.</b> WPC, PVC, ACP, aluminium, treated cane and terracotta all handle monsoon air. Avoid gypsum and MDF.</li>
+</ol>
+<p class="src">Ideas drawn from recurring themes on Pinterest boards such as <a href="https://www.pinterest.com/ideas/terrace-false-ceiling-design/893718904930/">terrace false ceiling design</a>, <a href="https://www.pinterest.com/ideas/slatted-ceiling-design/902676642098/">slatted ceiling design</a>, <a href="https://www.pinterest.com/ideas/rooftop-terrace-design-indian/899457292213/">Indian rooftop terrace design</a> and <a href="https://www.pinterest.com/ideas/truss-roof-design-kerala/936402285083/">truss roof design Kerala</a>. The designs here are original models of those themes. Sizes are scaled from the plan (arms 3.3 m and 4.4 m wide), so treat them as ±0.2 m. This is a concept model, not a structural drawing: check sections, fixings and wind uplift with your fabricator.</p>
+</section>
+
+<div class="shot" id="shot" hidden role="dialog" aria-modal="true" aria-labelledby="shotMsg">
+<div class="shotBox">
+<img id="shotImg" alt="">
+<div class="shotBar"><p id="shotMsg"></p><a id="shotSave" class="primary btn" href="#" download>Save image</a><button type="button" id="shotClose" class="ghost">Close</button></div>
+</div>
+</div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="vendor/RoomEnvironment.js"></script>
+<script src="vendor/RoundedBoxGeometry.js"></script>
+<script src="vendor/BufferGeometryUtils.js"></script>
+<script src="vendor/CopyShader.js"></script>
+<script src="vendor/EffectComposer.js"></script>
+<script src="vendor/RenderPass.js"></script>
+<script src="vendor/ShaderPass.js"></script>
+<script src="vendor/MaskPass.js"></script>
+<script src="vendor/SAOShader.js"></script>
+<script src="vendor/DepthLimitedBlurShader.js"></script>
+<script src="vendor/UnpackDepthRGBAShader.js"></script>
+<script src="vendor/SAOPass.js"></script>
+<script src="js/core.js"></script>
+<script src="js/site.js"></script>
+<script src="js/roof.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/interiors.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
