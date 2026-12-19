@@ -140,6 +140,8 @@ async function renderStill() {
   }
 }
 $('render').addEventListener('click', renderStill);
+$('sketchup').addEventListener('click', e => downloadSketchUp(e.currentTarget));
+$('sketchup2').addEventListener('click', e => downloadSketchUp(e.currentTarget));
 $('shotClose').addEventListener('click', () => { $('shot').hidden = true; $('render').focus(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('shot').hidden) $('shotClose').click(); });
 $('copyLink').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); $('copyLink').textContent = 'Link copied'; } catch (e) { $('copyLink').textContent = location.href; } setTimeout(() => { $('copyLink').textContent = 'Copy link to this design'; }, 2500); });

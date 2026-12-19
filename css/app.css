@@ -81,3 +81,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
   .spec{padding:28px 12px 0}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+.topActs,.acts{display:flex;gap:8px;flex-wrap:wrap}
+.dl{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dl:disabled,.acts button:disabled{opacity:.6;cursor:progress}
+.note{color:var(--mut);font-size:14px;margin-top:10px;max-width:90ch}
