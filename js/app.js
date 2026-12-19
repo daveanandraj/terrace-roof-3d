@@ -86,7 +86,7 @@ const VIEWS = {
   section: { fov: 6, pos: [-55, D / 2 + .3, 1.6], tgt: [W / 2, D / 2 + .3, 1.45], near: 57 },
   top: { fov: 35, pos: [W / 2 - 1, D / 2 + .01, 19], tgt: [W / 2 - 1, D / 2, 0] }
 };
-if (MOBILE) { VIEWS.over.pos = [-8, D + 12, 11]; VIEWS.over.fov = 50; VIEWS.top.pos[2] = 26; VIEWS.eye.fov = 72; VIEWS.bar.fov = 70; }
+if (MOBILE) { VIEWS.over.pos = [-8, D + 12, 11]; VIEWS.over.fov = 50; VIEWS.section.fov = 17; VIEWS.top.pos[2] = 26; VIEWS.eye.fov = 72; VIEWS.bar.fov = 70; }
 let tw = null;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 function goView(name, instant) {
