@@ -142,8 +142,9 @@ async function renderStill() {
 $('render').addEventListener('click', renderStill);
 $('sketchup').addEventListener('click', e => downloadSketchUp(e.currentTarget));
 $('sketchup2').addEventListener('click', e => downloadSketchUp(e.currentTarget));
+$('skClose').addEventListener('click', () => { $('skDlg').hidden = true; if (skOpener) skOpener.focus(); });
 $('shotClose').addEventListener('click', () => { $('shot').hidden = true; $('render').focus(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('shot').hidden) $('shotClose').click(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('shot').hidden) $('shotClose').click(); if (e.key === 'Escape' && !$('skDlg').hidden) $('skClose').click(); });
 $('copyLink').addEventListener('click', async () => { try { await navigator.clipboard.writeText(location.href); $('copyLink').textContent = 'Link copied'; } catch (e) { $('copyLink').textContent = location.href; } setTimeout(() => { $('copyLink').textContent = 'Copy link to this design'; }, 2500); });
 
 /* ---------- start ---------- */

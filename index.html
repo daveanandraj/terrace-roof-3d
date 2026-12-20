@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=4">
+<link rel="stylesheet" href="css/app.css?v=5">
 </head>
 <body>
 <header class="top">
@@ -98,6 +98,20 @@
 </div>
 </div>
 
+<div class="shot" id="skDlg" hidden role="dialog" aria-modal="true" aria-labelledby="skTitle">
+<div class="skBox">
+<h2 id="skTitle">Your SketchUp model is ready</h2>
+<p id="skWhat"></p>
+<a id="skSave" class="primary btn" href="#" download>Save the zip</a>
+<ol>
+<li>Unzip it. Keep the <b>.dae</b> file next to its <b>textures</b> folder.</li>
+<li>In SketchUp, choose <b>File → Import</b>, set the file type to <b>COLLADA (*.dae)</b>, and pick the .dae file.</li>
+<li>Choose <b>File → Save</b> to keep it as a .skp.</li>
+</ol>
+<p class="note">SketchUp's own .skp format can't be written by a web page, so the model comes as COLLADA, which SketchUp Pro and SketchUp Make import with materials and textures. It opens in metres, grouped into building, floor and walls, steel frame, roof and ceiling, furniture, and a 1.75 m scale figure.</p>
+<button type="button" id="skClose" class="ghost">Close</button>
+</div>
+</div>
 <script src="vendor/three.min.js"></script>
 <script src="vendor/OrbitControls.js"></script>
 <script src="vendor/RoomEnvironment.js"></script>
@@ -118,7 +132,7 @@
 <script src="js/roof.js?v=4"></script>
 <script src="js/kit.js?v=5"></script>
 <script src="js/interiors.js?v=4"></script>
-<script src="js/export.js?v=4"></script>
-<script src="js/app.js?v=4"></script>
+<script src="js/export.js?v=5"></script>
+<script src="js/app.js?v=5"></script>
 </body>
 </html>

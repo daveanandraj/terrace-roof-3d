@@ -64,6 +64,7 @@ function buildExportScene() {
   return root;
 }
 
+let skUrl = null, skOpener = null;
 async function downloadSketchUp(btn) {
   const label = btn.textContent; btn.disabled = true; btn.textContent = 'Preparing model…';
   await new Promise(r => setTimeout(r, 30));
@@ -79,10 +80,13 @@ async function downloadSketchUp(btn) {
       `This is a concept model scaled from a plan, not a structural drawing. Treat sizes as +/- 0.2 m.\r\n`;
     const files = [{ name: `${base}/${base}.dae`, data: enc.encode(dae) }, { name: `${base}/README.txt`, data: enc.encode(readme) },
       ...res.textures.map(t => ({ name: `${base}/textures/${t.name}.${t.ext}`, data: t.data }))];
-    const url = URL.createObjectURL(makeZip(files)), a = document.createElement('a');
-    a.href = url; a.download = `${base}-sketchup.zip`; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 20000);
-    btn.textContent = 'Downloaded';
+    const zip = makeZip(files), url = URL.createObjectURL(zip);
+    if (skUrl) URL.revokeObjectURL(skUrl); skUrl = url;
+    $('skSave').href = url; $('skSave').download = `${base}-sketchup.zip`;
+    $('skSave').textContent = `Save the zip (${(zip.size / 1e6).toFixed(1)} MB)`;
+    $('skWhat').textContent = `${ROOFS[S.roof].name} roof with the ${INTERIORS[S.interior].name} interior, as ${base}-sketchup.zip.`;
+    skOpener = btn; $('skDlg').hidden = false; $('skSave').focus();
+    btn.textContent = label; btn.disabled = false; return;
   } catch (err) { console.error(err); btn.textContent = 'Could not make the model'; }
   setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 2500);
 }

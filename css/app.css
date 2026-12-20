@@ -85,3 +85,6 @@ input[type=range]{width:100%;accent-color:var(--acc);height:32px}
 .dl{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dl:disabled,.acts button:disabled{opacity:.6;cursor:progress}
 .note{color:var(--mut);font-size:14px;margin-top:10px;max-width:90ch}
+.skBox{background:var(--panel);color:var(--ink);border-radius:16px;padding:24px;max-width:560px;width:100%;display:grid;gap:12px;justify-items:start;max-height:calc(100svh - 32px);overflow:auto}
+.skBox h2{margin:0}.skBox p{color:var(--mut)}.skBox ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.skBox .note{margin:0}
